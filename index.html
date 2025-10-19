@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kerst Countdown</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="emoji-tree" aria-hidden="true">🎄</div>
+    <h1>Nog <span id="days">0</span> dagen tot kerst</h1>
+    <p class="sub">Kerstmis is op <span id="date"></span></p>
+    <button id="installBtn" hidden>Installeer als app</button>
+  </main>
+
+  <div id="snow" aria-hidden="true"></div>
+  <div id="santa" aria-hidden="true">🎅🛷</div>
+
+  <script src="app.js"></script>
+  <script>
+    /* Service worker registreren */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js");
+      });
+    }
+
+    /* Installatieprompt */
+    let deferredPrompt;
+    const btn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      btn.hidden = true;
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>

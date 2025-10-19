@@ -1,0 +1,107 @@
+:root {
+  --bg: #0f172a;
+  --fg: #e2e8f0;
+  --glow: rgba(255, 255, 255, 0.7);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: radial-gradient(800px 300px at 50% -100px, #133157 0%, #0f172a 60%);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.emoji-tree {
+  font-size: clamp(80px, 12vw, 160px);
+  margin-bottom: 8px;
+  animation: bounce 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 72px);
+  margin: 0 0 8px;
+}
+
+.sub {
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* ❄️ Sneeuw */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flake {
+  position: fixed;
+  top: -5vh;
+  color: #fff;
+  opacity: 0.9;
+  text-shadow: 0 0 6px var(--glow);
+  will-change: transform, top, left;
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes sway {
+  0%   { margin-left: 0; }
+  50%  { margin-left: 12px; }
+  100% { margin-left: 0; }
+}
+
+/* 🎅 Kerstman op slee — Fix 1 */
+#santa {
+  position: fixed;
+  bottom: 30%;
+  left: 0;
+  font-size: clamp(40px, 7vw, 70px);
+  filter: drop-shadow(0 0 8px var(--glow));
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: translateX(-40vw); /* start buiten beeld links */
+  will-change: transform;
+}
+
+#santa.active {
+  animation: sleigh 6s linear forwards;
+  opacity: 1;
+}
+
+@keyframes sleigh {
+  from { transform: translateX(-40vw); } /* buiten links */
+  to   { transform: translateX(140vw); } /* ruim buiten rechts */
+}
+
+/* 📱 Klein scherm */
+@media (max-width: 420px) {
+  #santa { bottom: 40%; }
+}
